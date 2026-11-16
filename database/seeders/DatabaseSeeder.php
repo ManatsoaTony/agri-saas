@@ -59,5 +59,7 @@ class DatabaseSeeder extends Seeder
             $i = Intrant::forceCreate(['farm_id' => $a->id, 'name' => $name, 'category' => $cat, 'unit' => $unit, 'quantity' => $qty, 'min_threshold' => $min, 'pre_harvest_days' => $dar]);
             StockMovement::forceCreate(['farm_id' => $a->id, 'intrant_id' => $i->id, 'user_id' => $users['manager@a.test']->id, 'type' => 'initial', 'quantity' => $qty, 'balance_after' => $qty, 'note' => 'Stock initial']);
         }
+
+        $this->call(FinanceSeeder::class);
     }
 }

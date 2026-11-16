@@ -5,6 +5,7 @@ namespace App\Models\Concerns;
 use App\Models\Farm;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 
 trait BelongsToFarm
 {
@@ -23,6 +24,10 @@ trait BelongsToFarm
                 $model->farm_id = Auth::user()->farm_id;
             }
         });
+
+        // Invalidation du cache du tableau de bord à chaque écriture sur les données de l'exploitation.
+        static::saved(fn ($model) => Cache::forget('dashboard.farm.' . $model->farm_id));
+        static::deleted(fn ($model) => Cache::forget('dashboard.farm.' . $model->farm_id));
     }
 
     public function farm()
