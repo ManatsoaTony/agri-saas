@@ -11,13 +11,14 @@ class Campaign extends Model
 
     protected $guarded = ['id', 'farm_id'];
 
-    protected  = ['start_date' => 'date', 'expected_end_date' => 'date'];
-    public function plot() { return ->belongsTo(Plot::class); }
-    public function crop() { return ->belongsTo(Crop::class); }
-    public function activities() { return ->hasMany(Activity::class); }
-    public function stockMovements() { return ->hasMany(StockMovement::class); }
-    public function treatments() { return ->hasMany(Treatment::class); }
-    public function harvests() { return ->hasMany(Harvest::class); }
-    public function expenses() { return ->hasMany(Expense::class); }
-    public function incomes() { return ->hasMany(Income::class); }
+    protected $casts = ['start_date' => 'date', 'expected_end_date' => 'date'];
+
+    public function plot() { return $this->belongsTo(Plot::class); }
+    public function crop() { return $this->belongsTo(Crop::class); }
+    public function activities() { return $this->hasMany(Activity::class); }
+    public function stockMovements() { return $this->hasMany(StockMovement::class); }
+    public function treatments() { return $this->hasMany(Treatment::class); }
+    public function harvests() { return $this->hasMany(Harvest::class); }
+    public function expenses() { return $this->hasMany(Expense::class); }
+    public function incomes() { return $this->hasMany(Income::class); }
 }

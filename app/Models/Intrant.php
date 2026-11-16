@@ -11,6 +11,10 @@ class Intrant extends Model
 
     protected $guarded = ['id', 'farm_id'];
 
-    public function movements() { return ->hasMany(StockMovement::class); }
-    public function isCritical(): bool { return ->quantity <= ->min_threshold; }
+    public function movements() { return $this->hasMany(StockMovement::class); }
+
+    public function isCritical(): bool
+    {
+        return $this->quantity <= $this->min_threshold;
+    }
 }

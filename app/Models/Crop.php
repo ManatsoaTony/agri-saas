@@ -11,5 +11,5 @@ class Crop extends Model
 
     protected $guarded = ['id', 'farm_id'];
 
-    public function campaigns() { return ->hasMany(Campaign::class); }
+    public function campaigns() { return $this->hasMany(Campaign::class); }
 }

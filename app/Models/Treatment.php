@@ -11,8 +11,9 @@ class Treatment extends Model
 
     protected $guarded = ['id', 'farm_id'];
 
-    protected  = ['applied_at' => 'date', 'safe_harvest_date' => 'date'];
-    public function campaign() { return ->belongsTo(Campaign::class); }
-    public function intrant() { return ->belongsTo(Intrant::class); }
-    public function user() { return ->belongsTo(User::class); }
+    protected $casts = ['applied_at' => 'date', 'safe_harvest_date' => 'date'];
+
+    public function campaign() { return $this->belongsTo(Campaign::class); }
+    public function intrant() { return $this->belongsTo(Intrant::class); }
+    public function user() { return $this->belongsTo(User::class); }
 }

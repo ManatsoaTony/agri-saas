@@ -11,7 +11,8 @@ class Harvest extends Model
 
     protected $guarded = ['id', 'farm_id'];
 
-    protected  = ['harvested_at' => 'date'];
-    public function campaign() { return ->belongsTo(Campaign::class); }
-    public function user() { return ->belongsTo(User::class); }
+    protected $casts = ['harvested_at' => 'date'];
+
+    public function campaign() { return $this->belongsTo(Campaign::class); }
+    public function user() { return $this->belongsTo(User::class); }
 }

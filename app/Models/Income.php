@@ -11,6 +11,7 @@ class Income extends Model
 
     protected $guarded = ['id', 'farm_id'];
 
-    protected  = ['date' => 'date'];
-    public function campaign() { return ->belongsTo(Campaign::class); }
+    protected $casts = ['date' => 'date'];
+
+    public function campaign() { return $this->belongsTo(Campaign::class); }
 }
