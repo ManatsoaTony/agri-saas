@@ -6,7 +6,7 @@ Contrainte metier : delai avant recolte (DAR) apres un traitement.
 
 ## Installation
 
-    git clone https://github.com/Manatsoatony/agri-saas.git
+    git clone https://github.com/ManatsoaTony/agri-saas.git
     cd agri-saas
     composer install
     npm install
