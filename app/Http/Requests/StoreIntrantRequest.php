@@ -15,10 +15,10 @@ class StoreIntrantRequest extends FormRequest
         return $user !== null && $user->farm_id !== null && $user->can('create', Intrant::class);
     }
 
-    // Journalisation des tentatives d'accès interdit
+    // Journalisation des tentatives d'acces interdit
     protected function failedAuthorization()
     {
-        Log::warning('Accès interdit : création d\'intrant', ['user_id' => $this->user()?->id, 'ip' => $this->ip()]);
+        Log::warning('Acces interdit : creation d\'intrant', ['user_id' => $this->user()?->id, 'ip' => $this->ip()]);
 
         parent::failedAuthorization();
     }

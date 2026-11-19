@@ -15,7 +15,7 @@ class ConsumptionController extends Controller
 {
     public function store(ConsumeIntrantRequest $request, Campaign $campaign, StockService $stock): JsonResponse
     {
-        // Intrant et campagne sont filtrés par exploitation (404 si autre exploitation)
+        // Intrant et campagne sont filtres par exploitation (404 si autre exploitation)
         $intrant = Intrant::findOrFail($request->validated('intrant_id'));
 
         try {
