@@ -1,30 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Vue d'ensemble · {{ $farm->name }}</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="bg-gray-100 text-gray-800 antialiased">
-<div class="flex min-h-screen">
-
-    {{-- Sidebar étroite --}}
-    <aside class="w-20 bg-white border-r border-gray-200 flex flex-col items-center py-6 gap-4">
-        <div class="w-10 h-10 rounded-xl bg-green-800 text-white flex items-center justify-center text-xl">🌱</div>
-        <a href="{{ route('dashboard') }}" title="Tableau de bord"
-           class="w-10 h-10 rounded-xl bg-green-800 text-white flex items-center justify-center">▦</a>
-        <a href="{{ route('profile.edit') }}" title="Profil"
-           class="w-10 h-10 rounded-xl text-gray-500 hover:bg-gray-100 flex items-center justify-center">👤</a>
-        <form method="POST" action="{{ route('logout') }}" class="mt-auto">
-            @csrf
-            <button type="submit" title="Déconnexion"
-                    class="w-10 h-10 rounded-xl text-gray-500 hover:bg-gray-100 flex items-center justify-center">⎋</button>
-        </form>
-    </aside>
-
-    <main class="flex-1 p-8 space-y-6">
+<x-app-shell title="Vue d'ensemble">
         <header class="flex items-start justify-between">
             <div>
                 <h1 class="text-3xl font-bold">Vue d'ensemble</h1>
@@ -148,7 +122,5 @@
                 </div>
             </div>
         </section>
-    </main>
-</div>
-</body>
-</html>
+    
+</x-app-shell>
