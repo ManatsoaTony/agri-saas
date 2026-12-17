@@ -5,7 +5,7 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}" aria-label="AgriSaaS, retour au tableau de bord">
+                    <a href="{{ route('dashboard') }}" aria-label="Hay Tany, retour au tableau de bord">
                         <x-brand-logo size="sm" />
                     </a>
                 </div>

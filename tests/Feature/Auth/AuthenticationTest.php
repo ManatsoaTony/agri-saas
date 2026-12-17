@@ -16,8 +16,8 @@ class AuthenticationTest extends TestCase
 
         $response
             ->assertOk()
-            ->assertSee('AgriSaaS')
-            ->assertSee('viewBox="0 0 48 48"', false)
+            ->assertSee('Hay Tany')
+            ->assertSee('hay-tany-logo.svg')
             ->assertSee('favicon.svg');
     }
 

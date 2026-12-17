@@ -20,8 +20,8 @@ class ProfileTest extends TestCase
 
         $response
             ->assertOk()
-            ->assertSee('AgriSaaS')
-            ->assertSee('viewBox="0 0 48 48"', false)
+            ->assertSee('Hay Tany')
+            ->assertSee('hay-tany-logo.svg')
             ->assertSee('Paramètres du compte')
             ->assertSee('Informations personnelles')
             ->assertSee('Sécurité du compte')

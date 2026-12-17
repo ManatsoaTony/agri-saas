@@ -1,4 +1,4 @@
-@props(['title' => 'AgriSaaS', 'breadcrumbs' => []])
+@props(['title' => 'Hay Tany', 'breadcrumbs' => []])
 @php
     $user = auth()->user();
     $farm = $user?->farm;
@@ -35,7 +35,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title }} · AgriSaaS</title>
+    <title>{{ $title }} · Hay Tany</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -45,8 +45,8 @@
 {{-- Barre supérieure --}}
 <header class="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-gray-200 bg-white px-4 text-gray-800 shadow-sm sm:px-6">
     <div class="flex min-w-0 items-center">
-        <a href="{{ route('dashboard') }}" aria-label="AgriSaaS, retour au tableau de bord" class="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2">
-            <x-brand-logo size="sm" name-class="hidden font-semibold sm:inline" />
+        <a href="{{ route('dashboard') }}" aria-label="Hay Tany, retour au tableau de bord" class="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2">
+            <x-brand-logo size="sm" />
         </a>
         @if ($farm)
             <div class="ml-4 min-w-0 border-l border-gray-200 pl-4 leading-tight">

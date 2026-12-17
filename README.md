@@ -1,4 +1,4 @@
-# AgriSaaS - Gestion d'exploitation maraichere (Laravel)
+# Hay Tany - Gestion d'exploitation maraichere (Laravel)
 
 Projet individuel L3 SIO - Framework PHP / Laravel - ESMIA 2026.
 Exploitation : maraichage. Module specialise : traitements phytosanitaires.
