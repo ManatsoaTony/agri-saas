@@ -46,7 +46,8 @@ class CampaignPagesTest extends TestCase
             ->assertSee('Hay Tany')
             ->assertSee('hay-tany-logo.svg')
             ->assertSee('favicon.svg')
-            ->assertSee('campaigns-hero');
+            ->assertSee('campaigns-hero')
+            ->assertSee('campaign-form-photo');
     }
 
     public function test_manager_can_create_campaign(): void

@@ -84,6 +84,7 @@
         </section>
 
         <section class="self-start rounded-2xl bg-white p-6 shadow-sm" aria-labelledby="new-titre">
+            <div class="campaign-form-photo mb-4 h-28 rounded-xl" aria-hidden="true"></div>
             <h2 id="new-titre" class="font-semibold">Nouvelle campagne</h2>
 
             @can('create', App\Models\Campaign::class)

@@ -5,7 +5,7 @@
 .auth-hero-background {
     background-image:
         linear-gradient(180deg, rgba(6, 35, 23, 0.3) 0%, rgba(6, 35, 23, 0.12) 42%, rgba(6, 35, 23, 0.8) 100%),
-        url('../../images/paysanne.jpg');
+        url('../../images/madamemanjabe.jpg');
     background-position: 68% center;
     background-size: cover;
 }
@@ -13,7 +13,7 @@
 .dashboard-hero {
     background-image:
         linear-gradient(90deg, rgba(15, 23, 42, 0.96) 0%, rgba(15, 23, 42, 0.88) 40%, rgba(15, 23, 42, 0.54) 62%, rgba(15, 23, 42, 0.08) 100%),
-        url('../../images/paysanne.jpg');
+        url('../../images/accueil-carrousel-territoire 2_4.webp');
     background-position: center, center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -67,7 +67,7 @@
     .dashboard-hero::after {
         background-image:
             linear-gradient(90deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.12) 65%),
-            url('../../images/paysanne.jpg');
+            url('../../images/accueil-carrousel-territoire 2_4.webp');
     }
 
     .campaigns-hero::after {
@@ -75,4 +75,12 @@
             linear-gradient(90deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.12) 65%),
             url('../../images/ovy-ttm.jpg');
     }
+}
+
+.campaign-form-photo {
+    background-image:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.18), rgba(15, 23, 42, 0)),
+        url('../../images/mihava bzaka.png');
+    background-position: center 42%;
+    background-size: cover;
 }

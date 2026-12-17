@@ -21,7 +21,7 @@
 
     // Uniquement des pages qui existent déjà (pas de lien mort)
     $sections = [
-        ['title' => 'Pilotage', 'items' => [['route' => 'dashboard', 'label' => 'Tableau de bord', 'icon' => 'dashboard']]],
+        ['title' => 'Pilotage', 'items' => [['route' => 'dashboard', 'label' => 'Tableau de bord', 'shortLabel' => 'Accueil', 'icon' => 'dashboard']]],
         ['title' => 'Production', 'items' => [['route' => 'campaigns.index', 'match' => 'campaigns.*', 'label' => 'Campagnes', 'icon' => 'sprout']]],
         ['title' => 'Ressources', 'items' => [['route' => 'stocks.index', 'match' => 'stocks.*', 'label' => 'Stocks', 'icon' => 'package']]],
         ['title' => 'Compte', 'items' => [['route' => 'profile.edit', 'label' => 'Mon profil', 'icon' => 'user']]],
@@ -43,14 +43,14 @@
 <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-green-800">Aller au contenu</a>
 
 {{-- Barre supérieure --}}
-<header class="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-gray-200 bg-white px-4 text-gray-800 shadow-sm sm:px-6">
-    <div class="flex min-w-0 items-center">
+<header class="sticky top-0 z-40 flex h-16 items-center justify-between gap-3 border-b border-gray-200 bg-white px-4 text-gray-800 shadow-sm sm:px-6">
+    <div class="flex min-w-0 items-center gap-3">
         <a href="{{ route('dashboard') }}" aria-label="Hay Tany, retour au tableau de bord" class="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2">
             <x-brand-logo size="sm" />
         </a>
         @if ($farm)
-            <div class="ml-4 min-w-0 border-l border-gray-200 pl-4 leading-tight">
-                <p class="truncate text-sm font-medium">{{ $farm->name }}</p>
+            <div class="min-w-0 border-l border-gray-200 pl-3 leading-tight sm:pl-4">
+                <p class="truncate text-xs font-semibold text-gray-800 sm:text-sm">{{ $farm->name }}</p>
                 <p class="hidden truncate text-xs text-gray-500 sm:block">{{ $farm->location }}</p>
             </div>
         @endif
@@ -58,21 +58,24 @@
 
     <div class="relative" x-data="{ open: false }" x-on:keydown.escape.window="open = false" x-on:click.outside="open = false">
         <button type="button" x-on:click="open = !open" x-bind:aria-expanded="open.toString()" aria-haspopup="menu" aria-controls="menu-utilisateur"
-                class="flex min-h-[44px] items-center gap-2 rounded-xl px-2 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2">
-            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-sm font-semibold text-gray-700 ring-1 ring-gray-200" aria-hidden="true">{{ $initials }}</span>
+                aria-label="Menu du compte de {{ $user?->name }}" class="flex min-h-11 items-center gap-2 rounded-xl px-2 transition-colors hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 sm:gap-3 sm:px-3">
+            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-green-50 text-sm font-semibold text-green-900 ring-1 ring-green-100" aria-hidden="true">{{ $initials }}</span>
             <span class="hidden text-left leading-tight md:block">
                 <span class="block text-sm font-medium">{{ $user?->name }}</span>
                 <span class="block text-xs text-gray-500">{{ $roles[$user?->role ?? ''] ?? '' }}</span>
             </span>
-            {!! $svg('chevron', 'h-4 w-4 text-gray-400') !!}
-            <span class="sr-only">Menu du compte</span>
+            {!! $svg('chevron', 'hidden h-4 w-4 text-gray-400 md:block') !!}
         </button>
         <div id="menu-utilisateur" x-show="open" style="display: none;" role="menu"
-             class="absolute right-0 mt-2 w-56 rounded-lg border border-gray-200 bg-white py-1 text-gray-800 shadow-lg">
-            <a role="menuitem" href="{{ route('profile.edit') }}" class="flex min-h-[44px] items-center gap-2 px-4 text-sm text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-950">{!! $svg('user', 'h-4 w-4 text-gray-400') !!} Mon profil</a>
+             class="absolute right-0 mt-2 w-60 rounded-xl border border-gray-200 bg-white p-1.5 text-gray-800 shadow-lg">
+            <div class="border-b border-gray-100 px-3 py-2">
+                <p class="truncate text-sm font-semibold text-gray-900">{{ $user?->name }}</p>
+                <p class="truncate text-xs text-gray-500">{{ $roles[$user?->role ?? ''] ?? '' }}</p>
+            </div>
+            <a role="menuitem" href="{{ route('profile.edit') }}" class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-950 {{ $ring }}">{!! $svg('user', 'h-4 w-4 text-gray-400') !!} Mon profil</a>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" role="menuitem" class="flex min-h-[44px] w-full items-center gap-2 px-4 text-left text-sm text-gray-700 transition-colors hover:bg-red-50 hover:text-red-700">{!! $svg('logout', 'h-4 w-4 text-gray-400') !!} Se déconnecter</button>
+                <button type="submit" role="menuitem" class="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm text-gray-700 transition-colors hover:bg-red-50 hover:text-red-700 {{ $ring }}">{!! $svg('logout', 'h-4 w-4 text-gray-400') !!} Se déconnecter</button>
             </form>
         </div>
     </div>
@@ -80,18 +83,18 @@
 
 <div class="flex min-h-[calc(100vh-4rem)]">
     {{-- Barre latérale (ordinateur) --}}
-    <aside class="sticky top-16 hidden h-[calc(100vh_-_4rem)] w-64 shrink-0 flex-col overflow-y-auto border-r border-gray-200 bg-white p-4 md:flex" aria-label="Navigation principale">
-        <nav class="space-y-7">
+    <aside class="sticky top-16 hidden h-[calc(100vh_-_4rem)] w-64 shrink-0 flex-col overflow-y-auto border-r border-gray-200 bg-white p-5 md:flex" aria-label="Navigation principale">
+        <nav class="space-y-6">
             @foreach ($sections as $section)
                 <div>
-                    <p class="px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-400">{{ $section['title'] }}</p>
-                    <ul class="mt-2 space-y-1">
+                    <p class="px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-500">{{ $section['title'] }}</p>
+                    <ul class="mt-2 space-y-1.5">
                         @foreach ($section['items'] as $item)
                             @php $current = request()->routeIs($item['match'] ?? $item['route']); @endphp
                             <li>
                                 <a href="{{ route($item['route']) }}" @if ($current) aria-current="page" @endif
-                                   class="flex min-h-[44px] items-center gap-3 rounded-xl border-l-2 px-3 text-sm font-medium transition-colors duration-150 {{ $ring }} {{ $current ? 'border-green-700 bg-gray-100 text-gray-900' : 'border-transparent text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
-                                    {!! $svg($item['icon'], 'h-5 w-5 ' . ($current ? 'text-green-700' : 'text-gray-400')) !!}
+                                   class="flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors duration-150 {{ $ring }} {{ $current ? 'bg-green-50 text-green-950 shadow-sm ring-1 ring-inset ring-green-100' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                                    {!! $svg($item['icon'], 'h-5 w-5 shrink-0 ' . ($current ? 'text-green-800' : 'text-gray-400')) !!}
                                     <span>{{ $item['label'] }}</span>
                                 </a>
                             </li>
@@ -135,15 +138,19 @@
 </div>
 
 {{-- Barre d'onglets (mobile) --}}
-<nav class="fixed inset-x-0 bottom-0 z-40 flex gap-1 border-t border-gray-200 bg-white px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden" aria-label="Navigation principale">
+<nav class="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.06)] backdrop-blur md:hidden" aria-label="Navigation rapide">
+    <ul class="grid grid-cols-4 gap-1">
     @foreach ($flat as $item)
         @php $current = request()->routeIs($item['match'] ?? $item['route']); @endphp
-        <a href="{{ route($item['route']) }}" @if ($current) aria-current="page" @endif
-           class="flex min-h-[56px] flex-1 flex-col items-center justify-center gap-1 rounded-xl border border-transparent text-xs font-medium transition-colors duration-150 {{ $ring }} {{ $current ? 'border-gray-200 bg-gray-100 text-gray-900 shadow-sm' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900' }}">
-            {!! $svg($item['icon'], 'h-5 w-5 ' . ($current ? 'text-green-700' : 'text-gray-400')) !!}
-            <span>{{ $item['label'] }}</span>
-        </a>
+        <li>
+            <a href="{{ route($item['route']) }}" aria-label="{{ $item['label'] }}" @if ($current) aria-current="page" @endif
+               class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-medium leading-tight transition-colors duration-150 {{ $ring }} {{ $current ? 'bg-green-50 text-green-950' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900' }}">
+                {!! $svg($item['icon'], 'h-5 w-5 ' . ($current ? 'text-green-800' : 'text-gray-400')) !!}
+                <span class="max-w-full truncate">{{ $item['shortLabel'] ?? $item['label'] }}</span>
+            </a>
+        </li>
     @endforeach
+    </ul>
 </nav>
 </body>
 </html>

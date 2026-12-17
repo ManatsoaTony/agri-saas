@@ -18,6 +18,7 @@ class AuthenticationTest extends TestCase
             ->assertOk()
             ->assertSee('Hay Tany')
             ->assertSee('hay-tany-logo.svg')
+            ->assertSee('auth-hero-background')
             ->assertSee('favicon.svg');
     }
 

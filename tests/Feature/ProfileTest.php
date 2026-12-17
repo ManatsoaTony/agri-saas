@@ -25,6 +25,9 @@ class ProfileTest extends TestCase
             ->assertSee('Paramètres du compte')
             ->assertSee('Informations personnelles')
             ->assertSee('Sécurité du compte')
+            ->assertSee('Navigation principale')
+            ->assertSee('Navigation rapide')
+            ->assertSee('Accueil')
             ->assertSee('aria-current="page"', false)
             ->assertDontSee('Profile Information');
     }

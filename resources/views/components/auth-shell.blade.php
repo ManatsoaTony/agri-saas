@@ -20,7 +20,7 @@
 <body class="min-h-screen bg-white text-gray-800 antialiased">
 <div class="grid min-h-screen bg-white lg:grid-cols-[minmax(0,1.05fr)_minmax(26rem,0.95fr)]">
     <aside class="auth-hero-background relative flex min-h-[19rem] flex-col justify-between overflow-hidden px-6 py-7 text-white sm:min-h-[22rem] sm:px-10 sm:py-9 lg:min-h-screen lg:px-14 lg:py-12">
-        <x-brand-logo class="relative" />
+        <x-brand-logo class="relative self-start" />
 
         <div class="relative my-10 max-w-xl sm:my-14 lg:my-auto lg:py-16">
             <p class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-green-50/90">Gestion agricole</p>
