@@ -52,29 +52,39 @@ class DashboardService
         $plotIds = Campaign::whereHas('harvests')->pluck('plot_id');
         $area = (float) Plot::whereIn('id', $plotIds)->sum('area');
 
-        // Séries mensuelles sur 6 mois
+        // Catégories de dépenses, de la plus importante à la plus faible
+        $catKeys = $expenses->groupBy('category')
+            ->map(fn ($rows) => (float) $rows->sum('amount'))
+            ->sortDesc()
+            ->keys()
+            ->all();
+        $catLabels = array_map(
+            fn ($k) => self::CATEGORY_LABELS[$k] ?? ucfirst(str_replace('_', ' ', (string) $k)),
+            $catKeys
+        );
+
+        // Séries mensuelles sur 12 mois
         $months = [];
-        foreach (range(5, 0) as $i) {
+        foreach (range(11, 0) as $i) {
             $d = now()->startOfMonth()->subMonths($i);
             $key = $d->format('Y-m');
             $inMonth = fn ($row, $field) => $row->{$field}->format('Y-m') === $key;
+
+            $byCategory = [];
+            foreach ($catKeys as $cat) {
+                $byCategory[] = (float) $expenses
+                    ->filter(fn ($e) => $inMonth($e, 'date') && $e->category === $cat)
+                    ->sum('amount');
+            }
 
             $months[] = [
                 'label' => $d->locale('fr')->isoFormat('MMM'),
                 'expenses' => (float) $expenses->filter(fn ($e) => $inMonth($e, 'date'))->sum('amount'),
                 'incomes' => (float) $incomes->filter(fn ($e) => $inMonth($e, 'date'))->sum('amount'),
                 'harvest' => (float) $harvests->filter(fn ($h) => $inMonth($h, 'harvested_at'))->sum('quantity'),
+                'by_category' => $byCategory,
             ];
         }
-
-        $categories = $expenses->groupBy('category')
-            ->map(fn ($rows, $key) => [
-                'label' => self::CATEGORY_LABELS[$key] ?? ucfirst(str_replace('_', ' ', (string) $key)),
-                'amount' => (float) $rows->sum('amount'),
-            ])
-            ->sortByDesc('amount')
-            ->values()
-            ->all();
 
         $intrants = Intrant::orderBy('name')->get();
 
@@ -115,7 +125,7 @@ class DashboardService
             // Indicateur 2 : coût de production par kg récolté
             'cost_per_kg' => $harvestTotal > 0 ? round($expenseTotal / $harvestTotal) : 0,
             'months' => $months,
-            'categories' => $categories,
+            'category_labels' => $catLabels,
             'campaigns' => $campaigns,
             'stocks' => $intrants->map(fn ($i) => [
                 'name' => $i->name,

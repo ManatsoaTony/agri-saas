@@ -61,5 +61,6 @@ class DatabaseSeeder extends Seeder
         }
 
         $this->call(FinanceSeeder::class);
+        $this->call(HistorySeeder::class);
     }
 }
