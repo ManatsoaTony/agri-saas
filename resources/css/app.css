@@ -9,3 +9,27 @@
     background-position: 68% center;
     background-size: cover;
 }
+
+.dashboard-hero {
+    background-image:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.66) 52%, rgba(15, 23, 42, 0.22) 100%),
+        url('../../images/paysanne.jpg');
+    background-position: center 42%;
+    background-size: cover;
+}
+
+.campaigns-hero {
+    background-image:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0.58) 58%, rgba(15, 23, 42, 0.18) 100%),
+        url('../../images/ovy-ttm.jpg');
+    background-position: center 44%;
+    background-size: cover;
+}
+
+.stocks-hero {
+    background-image:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0.58) 58%, rgba(15, 23, 42, 0.18) 100%),
+        url('../../images/fanondrahana-tongolo-maintso-ttm.jpg');
+    background-position: center 48%;
+    background-size: cover;
+}

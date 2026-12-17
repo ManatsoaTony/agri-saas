@@ -45,7 +45,8 @@ class CampaignPagesTest extends TestCase
             ->assertOk()
             ->assertSee('AgriSaaS')
             ->assertSee('viewBox="0 0 48 48"', false)
-            ->assertSee('favicon.svg');
+            ->assertSee('favicon.svg')
+            ->assertSee('campaigns-hero');
     }
 
     public function test_manager_can_create_campaign(): void

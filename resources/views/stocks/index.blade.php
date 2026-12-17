@@ -5,9 +5,10 @@
         $fmt = fn ($n) => rtrim(rtrim(number_format((float) $n, 2, ',', ' '), '0'), ',');
     @endphp
 
-    <header>
-        <h1 class="text-3xl font-bold">Stocks d'intrants</h1>
-        <p class="mt-1 text-gray-500">{{ $intrants->total() }} intrant(s) : suivez les niveaux et enregistrez les consommations.</p>
+    <header class="stocks-hero overflow-hidden rounded-2xl px-6 py-7 text-white shadow-sm sm:px-8 sm:py-9">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/75">Ressources de l'exploitation</p>
+        <h1 class="mt-2 text-3xl font-bold">Stocks d'intrants</h1>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-white/90">{{ $intrants->total() }} intrant(s) : suivez les niveaux et enregistrez les consommations.</p>
     </header>
 
     @if (session('status'))
@@ -19,7 +20,7 @@
         <section class="space-y-4 xl:col-span-2" aria-labelledby="liste-titre">
             <h2 id="liste-titre" class="sr-only">Liste des intrants</h2>
 
-            <form method="GET" action="{{ route('stocks.index') }}" class="grid grid-cols-1 gap-4 rounded-2xl bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+            <form method="GET" action="{{ route('stocks.index') }}" class="grid grid-cols-1 gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
                 <div class="sm:col-span-2 lg:col-span-2">
                     <label for="search" class="text-sm font-medium text-gray-700">Rechercher</label>
                     <input id="search" name="search" type="search" value="{{ $filters['search'] }}" placeholder="Nom de l'intrant" class="{{ $field }}">
@@ -55,12 +56,12 @@
                     </label>
                 </div>
                 <div class="flex items-end gap-2 sm:col-span-2 lg:col-span-1">
-                    <button type="submit" class="min-h-[44px] flex-1 rounded-xl bg-green-800 px-4 text-sm font-medium text-white hover:bg-green-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2">Appliquer</button>
-                    <a href="{{ route('stocks.index') }}" class="flex min-h-[44px] items-center rounded-xl px-4 text-sm text-gray-600 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700">Réinitialiser</a>
+                    <button type="submit" class="min-h-[44px] flex-1 rounded-xl bg-gray-900 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2">Appliquer</button>
+                    <a href="{{ route('stocks.index') }}" class="flex min-h-[44px] items-center rounded-xl border border-gray-200 px-4 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2">Réinitialiser</a>
                 </div>
             </form>
 
-            <div class="overflow-x-auto rounded-2xl bg-white shadow-sm">
+            <div class="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
                 <table class="min-w-full text-sm">
                     <thead class="bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
                         <tr>
@@ -132,7 +133,7 @@
                         <label for="note" class="text-sm font-medium text-gray-700">Note (facultative)</label>
                         <input id="note" name="note" type="text" maxlength="255" value="{{ old('note') }}" class="{{ $field }}">
                     </div>
-                    <button type="submit" class="min-h-[44px] w-full rounded-xl bg-green-800 px-4 text-sm font-medium text-white hover:bg-green-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2">Enregistrer la consommation</button>
+                    <button type="submit" class="min-h-[44px] w-full rounded-xl bg-gray-900 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2">Enregistrer la consommation</button>
                 </form>
             @endif
         </section>

@@ -1,11 +1,11 @@
 <x-app-shell :title="$campaign->name" :breadcrumbs="[['Production', null], ['Campagnes', route('campaigns.index')], [$campaign->name, null]]">
     @php
         $field = 'mt-1 block w-full min-h-[44px] rounded-xl border-gray-300 focus:border-green-700 focus:ring-green-700';
-        $btn = 'min-h-[44px] w-full rounded-xl bg-green-800 px-4 text-sm font-medium text-white hover:bg-green-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2';
+        $btn = 'min-h-[44px] w-full rounded-xl bg-gray-900 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2';
         $statusLabels = ['en_cours' => 'En cours', 'terminee' => 'Terminée', 'annulee' => 'Annulée'];
         $statusStyles = ['en_cours' => 'bg-green-100 text-green-800', 'terminee' => 'bg-gray-100 text-gray-700', 'annulee' => 'bg-red-100 text-red-700'];
         $card = 'rounded-lg border border-gray-200 bg-white p-5';
-        $band = 'bg-green-900 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-white';
+        $band = 'border-b border-gray-200 bg-gray-50 px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-gray-600';
         $fmtQty = fn ($n) => rtrim(rtrim(number_format((float) $n, 2, ',', ' '), '0'), ',');
         $tErr = $errors->getBag('treatment');
         $hErr = $errors->getBag('harvest');

@@ -55,8 +55,8 @@
         $margins = array_map(fn ($m) => $m['incomes'] - $m['expenses'], $months);
 
         $big = [
-            ['label' => 'Récolte', 'unit' => 'kg', 'values' => array_column($months, 'harvest'), 'spark' => 'bars', 'goodUp' => true, 'color' => '#16a34a'],
-            ['label' => 'Recettes', 'unit' => 'Ar', 'values' => array_column($months, 'incomes'), 'spark' => 'area', 'goodUp' => true, 'color' => '#166534'],
+            ['label' => 'Récolte', 'unit' => 'kg', 'values' => array_column($months, 'harvest'), 'spark' => 'bars', 'goodUp' => true, 'color' => '#0f766e'],
+            ['label' => 'Recettes', 'unit' => 'Ar', 'values' => array_column($months, 'incomes'), 'spark' => 'area', 'goodUp' => true, 'color' => '#2563eb'],
             ['label' => 'Dépenses', 'unit' => 'Ar', 'values' => array_column($months, 'expenses'), 'spark' => 'area', 'goodUp' => false, 'color' => '#b45309'],
             ['label' => 'Marge simplifiée', 'unit' => 'Ar', 'values' => $margins, 'spark' => 'area', 'goodUp' => true, 'color' => '#0d9488'],
         ];
@@ -80,7 +80,7 @@
 
         // Histogramme empilé des dépenses par catégorie
         $labels = $stats['category_labels'];
-        $palette = ['#166534', '#65a30d', '#ca8a04', '#0d9488', '#b45309', '#6b7280'];
+        $palette = ['#2563eb', '#0f766e', '#d97706', '#7c3aed', '#dc2626', '#64748b'];
         $stackTotals = array_map(fn ($m) => array_sum($m['by_category']), $months);
         $maxT = max(1, ...$stackTotals);
         $unitT = 10 ** (strlen((string) (int) $maxT) - 1);
@@ -91,25 +91,29 @@
         $sy = fn ($v) => $spt + (1 - $v / $niceT) * ($sh - $spt - $spb);
 
         $statusStyles = ['en_cours' => 'bg-green-100 text-green-800', 'terminee' => 'bg-gray-100 text-gray-700', 'annulee' => 'bg-red-100 text-red-700'];
-        $card = 'rounded-lg border border-gray-200 bg-white p-4';
-        $bandCss = 'bg-green-900 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-white';
+        $card = 'rounded-xl border border-gray-200 bg-white p-4';
+        $bandCss = 'border-b border-gray-200 bg-gray-50 px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-gray-600';
     @endphp
 
     {{-- Bandeau d'en-tête --}}
-    <header class="relative overflow-hidden rounded-lg px-6 py-6 text-white" style="background: linear-gradient(120deg, #0b3d2a 0%, #14532d 55%, #3f6212 100%);">
-        <div class="pointer-events-none absolute inset-0" style="background-image: repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0, rgba(255,255,255,.05) 2px, transparent 2px, transparent 28px);"></div>
-        <div class="relative flex flex-wrap items-end justify-between gap-3">
+    <header class="dashboard-hero relative isolate overflow-hidden rounded-2xl px-6 py-7 text-white shadow-sm sm:px-8 sm:py-9">
+        <div class="relative flex flex-wrap items-end justify-between gap-5">
             <div>
-                <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-green-200">{!! $svg('leaf') !!} {{ $farm->name }}</p>
-                <h1 class="mt-1 text-2xl font-bold">Tableau de bord</h1>
-                <p class="mt-1 text-sm text-green-100">{{ $farm->location }} · {{ number_format((float) $farm->area, 1, ',', ' ') }} ha · Maraîchage</p>
+                <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/80">{!! $svg('leaf') !!} {{ $farm->name }}</p>
+                <h1 class="mt-2 text-2xl font-bold sm:text-3xl">Tableau de bord</h1>
+                <p class="mt-2 text-sm text-white/85">{{ $farm->location }} · {{ number_format((float) $farm->area, 1, ',', ' ') }} ha · Maraîchage</p>
             </div>
-            <p class="text-xs text-green-200">Données à jour à {{ $stats['generated_at'] }}</p>
+            <div class="flex flex-wrap items-center gap-3">
+                <p class="text-xs text-white/75">Données à jour à {{ $stats['generated_at'] }}</p>
+                <a href="{{ route('campaigns.index') }}" class="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-white/40 bg-white/10 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-green-900">
+                    Voir les campagnes
+                </a>
+            </div>
         </div>
     </header>
 
     {{-- Section 1 : aperçu --}}
-    <section class="overflow-hidden rounded-lg border border-gray-200 bg-white" aria-labelledby="s1">
+    <section class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm" aria-labelledby="s1">
         <h2 id="s1" class="{{ $bandCss }}">Aperçu de l'exploitation</h2>
         <div class="space-y-4 p-4 md:p-5">
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -145,7 +149,7 @@
                     @php $tone = $k['tone'] ?? null; @endphp
                     <div class="{{ $card }}">
                         <div class="flex items-center gap-2 text-gray-500">
-                            <span class="flex h-7 w-7 items-center justify-center rounded-md bg-green-50 text-green-800">{!! $svg($k['icon']) !!}</span>
+                            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100 text-gray-600">{!! $svg($k['icon']) !!}</span>
                             <p class="text-xs font-medium">{{ $k['label'] }}</p>
                         </div>
                         <p class="mt-3 text-2xl font-semibold tabular-nums {{ $tone === 'bad' ? 'text-red-600' : ($tone === 'ok' ? 'text-green-700' : 'text-gray-900') }}">
@@ -160,7 +164,7 @@
     </section>
 
     {{-- Section 2 : analyse sur 12 mois --}}
-    <section class="overflow-hidden rounded-lg border border-gray-200 bg-white" aria-labelledby="s2">
+    <section class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm" aria-labelledby="s2">
         <h2 id="s2" class="{{ $bandCss }}">Analyse sur 12 mois</h2>
         <div class="grid grid-cols-1 gap-4 p-4 md:p-5 xl:grid-cols-3">
             <div class="{{ $card }} xl:col-span-2">
@@ -195,7 +199,7 @@
             <div class="{{ $card }}">
                 <h3 class="text-sm font-semibold text-gray-900">Recettes et dépenses (Ar)</h3>
                 <div class="mt-2 flex gap-4 text-xs text-gray-600">
-                    <span class="flex items-center gap-2"><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="#166534" stroke-width="2.5"/></svg>Recettes</span>
+                    <span class="flex items-center gap-2"><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="#2563eb" stroke-width="2.5"/></svg>Recettes</span>
                     <span class="flex items-center gap-2"><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="#b45309" stroke-width="2.5" stroke-dasharray="6 4"/></svg>Dépenses</span>
                 </div>
                 <svg viewBox="0 0 {{ $cw }} {{ $ch }}" class="mt-3 h-auto w-full" role="img" aria-labelledby="g1-titre g1-desc">
@@ -210,10 +214,10 @@
                             <text x="{{ round($px($i), 1) }}" y="{{ $ch - 8 }}" text-anchor="middle" font-size="10" fill="#6b7280">{{ $m['label'] }}</text>
                         @endif
                     @endforeach
-                    <polyline points="{{ $line('incomes') }}" fill="none" stroke="#166534" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+                    <polyline points="{{ $line('incomes') }}" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
                     <polyline points="{{ $line('expenses') }}" fill="none" stroke="#b45309" stroke-width="2.5" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
                     @foreach ($months as $i => $m)
-                        <circle cx="{{ round($px($i), 1) }}" cy="{{ round($py($m['incomes']), 1) }}" r="3" fill="#166534"><title>{{ $m['label'] }} : recettes {{ $fmt($m['incomes']) }} Ar</title></circle>
+                        <circle cx="{{ round($px($i), 1) }}" cy="{{ round($py($m['incomes']), 1) }}" r="3" fill="#2563eb"><title>{{ $m['label'] }} : recettes {{ $fmt($m['incomes']) }} Ar</title></circle>
                         <circle cx="{{ round($px($i), 1) }}" cy="{{ round($py($m['expenses']), 1) }}" r="3" fill="#b45309"><title>{{ $m['label'] }} : dépenses {{ $fmt($m['expenses']) }} Ar</title></circle>
                     @endforeach
                 </svg>
@@ -222,7 +226,7 @@
     </section>
 
     {{-- Section 3 : campagnes --}}
-    <section class="overflow-hidden rounded-lg border border-gray-200 bg-white" aria-labelledby="s3">
+    <section class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm" aria-labelledby="s3">
         <h2 id="s3" class="{{ $bandCss }}">Suivi des campagnes</h2>
         <div class="overflow-x-auto p-4 md:p-5">
             <table class="min-w-full text-sm">
@@ -259,7 +263,7 @@
     </section>
 
     {{-- Section 4 : stocks, activités, alertes --}}
-    <section class="overflow-hidden rounded-lg border border-gray-200 bg-white" aria-labelledby="s4">
+    <section class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm" aria-labelledby="s4">
         <h2 id="s4" class="{{ $bandCss }}">Stocks, activités et alertes</h2>
         <div class="grid grid-cols-1 gap-4 p-4 md:p-5 xl:grid-cols-3">
             <div class="{{ $card }}">

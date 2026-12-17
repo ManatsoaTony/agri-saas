@@ -35,7 +35,7 @@
                 <input id="password" name="password" type="password" x-bind:type="show ? 'text' : 'password'" required autocomplete="current-password"
                        class="block min-h-[48px] w-full rounded-xl border-gray-300 pl-11 pr-28 shadow-sm focus:border-green-700 focus:ring-green-700">
                 <button type="button" x-on:click="show = !show" x-bind:aria-pressed="show.toString()"
-                        class="absolute inset-y-1 right-1 rounded-lg px-4 text-sm font-medium text-green-800 hover:bg-green-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700">
+                        class="absolute inset-y-1 right-1 rounded-lg px-4 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700">
                     <span x-text="show ? 'Masquer' : 'Afficher'">Afficher</span>
                 </button>
             </div>
@@ -47,7 +47,7 @@
         </label>
 
         <button type="submit"
-                class="min-h-[48px] w-full rounded-xl bg-green-800 px-4 text-base font-semibold text-white transition hover:bg-green-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2">
+                class="min-h-[48px] w-full rounded-xl bg-gray-900 px-4 text-base font-semibold text-white shadow-sm transition-colors hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2">
             Se connecter
         </button>
     </form>
