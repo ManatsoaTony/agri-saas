@@ -97,17 +97,17 @@
 
     {{-- Bandeau d'en-tête --}}
     <header class="dashboard-hero relative isolate overflow-hidden rounded-2xl px-6 py-7 text-white shadow-sm sm:px-8 sm:py-9">
-        <div class="relative flex flex-wrap items-end justify-between gap-5">
+        <div class="relative z-10 flex flex-wrap items-end justify-between gap-5">
             <div>
                 <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/80">{!! $svg('leaf') !!} {{ $farm->name }}</p>
                 <h1 class="mt-2 text-2xl font-bold sm:text-3xl">Tableau de bord</h1>
                 <p class="mt-2 text-sm text-white/85">{{ $farm->location }} · {{ number_format((float) $farm->area, 1, ',', ' ') }} ha · Maraîchage</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-3">
-                <p class="text-xs text-white/75">Données à jour à {{ $stats['generated_at'] }}</p>
-                <a href="{{ route('campaigns.index') }}" class="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-white/40 bg-white/10 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-green-900">
+                <a href="{{ route('campaigns.index') }}" class="mt-4 inline-flex min-h-[42px] items-center justify-center rounded-xl border border-white/40 bg-white/10 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900">
                     Voir les campagnes
                 </a>
+            </div>
+            <div class="rounded-lg bg-slate-950/50 px-3 py-2 text-xs text-white/90 backdrop-blur-sm">
+                Données à jour à {{ $stats['generated_at'] }}
             </div>
         </div>
     </header>

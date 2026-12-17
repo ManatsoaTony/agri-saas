@@ -27,7 +27,7 @@
         ['title' => 'Compte', 'items' => [['route' => 'profile.edit', 'label' => 'Mon profil', 'icon' => 'user']]],
     ];
     $flat = collect($sections)->flatMap(fn ($s) => $s['items'])->all();
-    $ring = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2';
+    $ring = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2';
 @endphp
 <!DOCTYPE html>
 <html lang="fr">
@@ -45,7 +45,7 @@
 {{-- Barre supérieure --}}
 <header class="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-gray-200 bg-white px-4 text-gray-800 shadow-sm sm:px-6">
     <div class="flex min-w-0 items-center">
-        <a href="{{ route('dashboard') }}" aria-label="AgriSaaS, retour au tableau de bord" class="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2">
+        <a href="{{ route('dashboard') }}" aria-label="AgriSaaS, retour au tableau de bord" class="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2">
             <x-brand-logo size="sm" name-class="hidden font-semibold sm:inline" />
         </a>
         @if ($farm)
@@ -58,7 +58,7 @@
 
     <div class="relative" x-data="{ open: false }" x-on:keydown.escape.window="open = false" x-on:click.outside="open = false">
         <button type="button" x-on:click="open = !open" x-bind:aria-expanded="open.toString()" aria-haspopup="menu" aria-controls="menu-utilisateur"
-                class="flex min-h-[44px] items-center gap-2 rounded-xl px-2 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2">
+                class="flex min-h-[44px] items-center gap-2 rounded-xl px-2 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2">
             <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-sm font-semibold text-gray-700 ring-1 ring-gray-200" aria-hidden="true">{{ $initials }}</span>
             <span class="hidden text-left leading-tight md:block">
                 <span class="block text-sm font-medium">{{ $user?->name }}</span>

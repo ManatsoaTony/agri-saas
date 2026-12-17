@@ -3,13 +3,15 @@
         $field = 'mt-1 block w-full min-h-[44px] rounded-xl border-gray-300 focus:border-green-700 focus:ring-green-700';
         $statusLabels = ['en_cours' => 'En cours', 'terminee' => 'Terminée', 'annulee' => 'Annulée'];
         $statusStyles = ['en_cours' => 'bg-green-100 text-green-800', 'terminee' => 'bg-gray-100 text-gray-700', 'annulee' => 'bg-red-100 text-red-700'];
-        $btn = 'min-h-[44px] rounded-xl bg-gray-900 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2';
+        $btn = 'min-h-[44px] rounded-xl bg-gray-900 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2';
     @endphp
 
-    <header class="campaigns-hero overflow-hidden rounded-2xl px-6 py-7 text-white shadow-sm sm:px-8 sm:py-9">
-        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/75">Production agricole</p>
-        <h1 class="mt-2 text-3xl font-bold">Campagnes</h1>
-        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-white/90">{{ $campaigns->total() }} campagne(s) : suivez les traitements, les récoltes et le délai avant récolte.</p>
+    <header class="campaigns-hero relative isolate overflow-hidden rounded-2xl px-6 py-7 text-white shadow-sm sm:px-8 sm:py-9">
+        <div class="relative z-10">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/75">Production agricole</p>
+            <h1 class="mt-2 text-3xl font-bold">Campagnes</h1>
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-white/90">{{ $campaigns->total() }} campagne(s) : suivez les traitements, les récoltes et le délai avant récolte.</p>
+        </div>
     </header>
 
     @if (session('status'))
@@ -36,7 +38,7 @@
                 </div>
                 <div class="flex items-end gap-2">
                     <button type="submit" class="{{ $btn }} flex-1">Appliquer</button>
-                    <a href="{{ route('campaigns.index') }}" class="flex min-h-[44px] items-center rounded-xl border border-gray-200 px-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2">Réinitialiser</a>
+                    <a href="{{ route('campaigns.index') }}" class="flex min-h-[44px] items-center rounded-xl border border-gray-200 px-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2">Réinitialiser</a>
                 </div>
             </form>
 
