@@ -53,17 +53,4 @@
     </form>
 
     <p class="mt-6 text-center text-sm text-gray-500">Pas encore de compte ? Contactez l'administrateur de votre exploitation.</p>
-
-    @if (app()->environment('local'))
-        <details class="mt-8 rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600">
-            <summary class="cursor-pointer font-medium text-gray-700">Comptes de démonstration</summary>
-            <ul class="mt-3 space-y-1">
-                <li><span class="font-medium">manager@a.test</span> : responsable, ferme A</li>
-                <li><span class="font-medium">agent@a.test</span> : agent, ferme A</li>
-                <li><span class="font-medium">admin@a.test</span> : administrateur, ferme A</li>
-                <li><span class="font-medium">manager@b.test</span> : responsable, ferme B</li>
-            </ul>
-            <p class="mt-3">Mot de passe : <span class="font-medium">password</span></p>
-        </details>
-    @endif
 </x-auth-shell>

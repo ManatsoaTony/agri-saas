@@ -14,7 +14,11 @@ class AuthenticationTest extends TestCase
     {
         $response = $this->get('/login');
 
-        $response->assertStatus(200);
+        $response
+            ->assertOk()
+            ->assertSee('AgriSaaS')
+            ->assertSee('viewBox="0 0 48 48"', false)
+            ->assertSee('favicon.svg');
     }
 
     public function test_users_can_authenticate_using_the_login_screen(): void

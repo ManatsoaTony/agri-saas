@@ -18,7 +18,10 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->get('/profile');
 
-        $response->assertOk();
+        $response
+            ->assertOk()
+            ->assertSee('AgriSaaS')
+            ->assertSee('viewBox="0 0 48 48"', false);
     }
 
     public function test_profile_information_can_be_updated(): void

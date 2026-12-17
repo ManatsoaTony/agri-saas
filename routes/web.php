@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StockController;
@@ -9,6 +10,12 @@ Route::redirect('/', '/dashboard');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/campagnes', [CampaignController::class, 'index'])->name('campaigns.index');
+    Route::post('/campagnes', [CampaignController::class, 'store'])->name('campaigns.store');
+    Route::get('/campagnes/{campaign}', [CampaignController::class, 'show'])->name('campaigns.show');
+    Route::post('/campagnes/{campaign}/traitements', [CampaignController::class, 'storeTreatment'])->name('campaigns.treatments.store');
+    Route::post('/campagnes/{campaign}/recoltes', [CampaignController::class, 'storeHarvest'])->name('campaigns.harvests.store');
 
     Route::get('/stocks', [StockController::class, 'index'])->name('stocks.index');
     Route::post('/stocks/consommation', [StockController::class, 'consume'])->name('stocks.consume');
