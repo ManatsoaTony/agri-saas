@@ -1,24 +1,31 @@
-@props(['title' => 'AgriSaaS'])
+@props(['title' => 'AgriSaaS', 'breadcrumbs' => []])
 @php
+    $user = auth()->user();
+    $farm = $user?->farm;
+    $roles = ['admin' => 'Administrateur', 'manager' => 'Responsable', 'agent' => 'Agent'];
+    $initials = \Illuminate\Support\Str::upper(
+        collect(explode(' ', trim($user?->name ?? '')))->filter()->take(2)->map(fn ($p) => mb_substr($p, 0, 1))->implode('')
+    );
+
     // Icônes Lucide (SVG en ligne, héritent de la couleur du texte)
     $icons = [
         'logo' => '<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
         'dashboard' => '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
-        'user' => '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
         'package' => '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+        'user' => '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
         'logout' => '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
+        'chevron' => '<path d="m6 9 6 6 6-6"/>',
     ];
+    $svg = fn ($name, $class = 'h-5 w-5') => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $icons[$name] . '</svg>';
 
     // Uniquement des pages qui existent déjà (pas de lien mort)
-    $items = [
-        ['route' => 'dashboard', 'label' => 'Accueil', 'icon' => 'dashboard'],
-        ['route' => 'stocks.index', 'label' => 'Stocks', 'icon' => 'package'],
-        ['route' => 'profile.edit', 'label' => 'Profil', 'icon' => 'user'],
+    $sections = [
+        ['title' => 'Pilotage', 'items' => [['route' => 'dashboard', 'label' => 'Tableau de bord', 'icon' => 'dashboard']]],
+        ['title' => 'Ressources', 'items' => [['route' => 'stocks.index', 'label' => 'Stocks', 'icon' => 'package']]],
+        ['title' => 'Compte', 'items' => [['route' => 'profile.edit', 'label' => 'Mon profil', 'icon' => 'user']]],
     ];
-
-    $base = 'flex flex-col items-center justify-center gap-1 min-h-[56px] rounded-xl text-xs font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2';
-    $inactive = 'text-gray-600 hover:bg-green-50 hover:text-green-800';
-    $active = 'bg-green-800 text-white';
+    $flat = collect($sections)->flatMap(fn ($s) => $s['items'])->all();
+    $ring = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2';
 @endphp
 <!DOCTYPE html>
 <html lang="fr">
@@ -29,58 +36,112 @@
     <title>{{ $title }} · AgriSaaS</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#f1f5f2] text-gray-800 antialiased">
+<body class="bg-[#f4f6f5] text-gray-800 antialiased">
 <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-green-800">Aller au contenu</a>
 
-<div class="min-h-screen md:flex">
-
-    {{-- Barre latérale (ordinateur) --}}
-    <aside class="hidden md:flex w-24 shrink-0 flex-col items-center gap-2 border-r border-gray-200 bg-white px-2 py-6 sticky top-0 h-screen" aria-label="Navigation principale">
-        <a href="{{ route('dashboard') }}" aria-label="AgriSaaS, retour à l'accueil"
-           class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-green-800 text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $icons['logo'] !!}</svg>
+{{-- Barre supérieure --}}
+<header class="sticky top-0 z-40 flex h-14 items-center justify-between bg-green-900 px-4 text-white">
+    <div class="flex min-w-0 items-center">
+        <a href="{{ route('dashboard') }}" aria-label="AgriSaaS, retour au tableau de bord" class="flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-white/15">{!! $svg('logo') !!}</span>
+            <span class="hidden font-semibold sm:inline">AgriSaaS</span>
         </a>
+        @if ($farm)
+            <div class="ml-4 min-w-0 border-l border-white/20 pl-4 leading-tight">
+                <p class="truncate text-sm font-medium">{{ $farm->name }}</p>
+                <p class="hidden truncate text-xs text-green-200 sm:block">{{ $farm->location }}</p>
+            </div>
+        @endif
+    </div>
 
-        @foreach ($items as $item)
-            @php $current = request()->routeIs($item['route']); @endphp
-            <a href="{{ route($item['route']) }}" @if ($current) aria-current="page" @endif
-               class="{{ $base }} w-full {{ $current ? $active : $inactive }}">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $icons[$item['icon']] !!}</svg>
-                <span>{{ $item['label'] }}</span>
-            </a>
-        @endforeach
+    <div class="relative" x-data="{ open: false }" x-on:keydown.escape.window="open = false" x-on:click.outside="open = false">
+        <button type="button" x-on:click="open = !open" x-bind:aria-expanded="open.toString()" aria-haspopup="menu" aria-controls="menu-utilisateur"
+                class="flex min-h-[44px] items-center gap-2 rounded-lg px-2 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-sm font-semibold text-green-900" aria-hidden="true">{{ $initials }}</span>
+            <span class="hidden text-left leading-tight md:block">
+                <span class="block text-sm font-medium">{{ $user?->name }}</span>
+                <span class="block text-xs text-green-200">{{ $roles[$user?->role ?? ''] ?? '' }}</span>
+            </span>
+            {!! $svg('chevron', 'h-4 w-4') !!}
+            <span class="sr-only">Menu du compte</span>
+        </button>
+        <div id="menu-utilisateur" x-show="open" style="display: none;" role="menu"
+             class="absolute right-0 mt-2 w-56 rounded-lg border border-gray-200 bg-white py-1 text-gray-800 shadow-lg">
+            <a role="menuitem" href="{{ route('profile.edit') }}" class="flex min-h-[44px] items-center gap-2 px-4 text-sm hover:bg-gray-50">{!! $svg('user', 'h-4 w-4') !!} Mon profil</a>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" role="menuitem" class="flex min-h-[44px] w-full items-center gap-2 px-4 text-left text-sm hover:bg-gray-50">{!! $svg('logout', 'h-4 w-4') !!} Se déconnecter</button>
+            </form>
+        </div>
+    </div>
+</header>
 
-        <form method="POST" action="{{ route('logout') }}" class="mt-auto w-full border-t border-gray-100 pt-3">
+<div class="flex">
+    {{-- Barre latérale (ordinateur) --}}
+    <aside class="sticky top-14 hidden h-[calc(100vh_-_3.5rem)] w-64 shrink-0 flex-col overflow-y-auto border-r border-gray-200 bg-white p-3 md:flex" aria-label="Navigation principale">
+        <nav class="space-y-6">
+            @foreach ($sections as $section)
+                <div>
+                    <p class="px-3 text-xs font-semibold uppercase tracking-wide text-gray-500">{{ $section['title'] }}</p>
+                    <ul class="mt-2 space-y-1">
+                        @foreach ($section['items'] as $item)
+                            @php $current = request()->routeIs($item['route']); @endphp
+                            <li>
+                                <a href="{{ route($item['route']) }}" @if ($current) aria-current="page" @endif
+                                   class="flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-sm font-medium transition {{ $ring }} {{ $current ? 'bg-green-100 text-green-900' : 'text-gray-700 hover:bg-gray-100' }}">
+                                    {!! $svg($item['icon']) !!}
+                                    <span>{{ $item['label'] }}</span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endforeach
+        </nav>
+
+        <form method="POST" action="{{ route('logout') }}" class="mt-auto border-t border-gray-100 pt-3">
             @csrf
-            <button type="submit" class="{{ $base }} {{ $inactive }} w-full">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $icons['logout'] !!}</svg>
-                <span>Quitter</span>
+            <button type="submit" class="flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-gray-700 transition hover:bg-gray-100 {{ $ring }}">
+                {!! $svg('logout') !!}
+                <span>Se déconnecter</span>
             </button>
         </form>
     </aside>
 
-    <main id="contenu" class="flex-1 space-y-6 p-4 pb-28 md:p-8 md:pb-8">
+    <main id="contenu" class="min-w-0 flex-1 space-y-6 p-4 pb-28 md:p-8 md:pb-8">
+        @if (count($breadcrumbs))
+            <nav aria-label="Fil d'Ariane" class="text-sm text-gray-500">
+                <ol class="flex flex-wrap items-center gap-2">
+                    @foreach ($breadcrumbs as $crumb)
+                        <li class="flex items-center gap-2">
+                            @if (! $loop->first)<span aria-hidden="true">/</span>@endif
+                            @if ($crumb[1] && ! $loop->last)
+                                <a href="{{ $crumb[1] }}" class="hover:text-green-800 hover:underline">{{ $crumb[0] }}</a>
+                            @elseif ($loop->last)
+                                <span aria-current="page" class="font-medium text-gray-800">{{ $crumb[0] }}</span>
+                            @else
+                                <span>{{ $crumb[0] }}</span>
+                            @endif
+                        </li>
+                    @endforeach
+                </ol>
+            </nav>
+        @endif
+
         {{ $slot }}
     </main>
 </div>
 
 {{-- Barre d'onglets (mobile) --}}
 <nav class="fixed inset-x-0 bottom-0 z-40 flex gap-1 border-t border-gray-200 bg-white px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden" aria-label="Navigation principale">
-    @foreach ($items as $item)
+    @foreach ($flat as $item)
         @php $current = request()->routeIs($item['route']); @endphp
         <a href="{{ route($item['route']) }}" @if ($current) aria-current="page" @endif
-           class="{{ $base }} flex-1 {{ $current ? $active : $inactive }}">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $icons[$item['icon']] !!}</svg>
+           class="flex min-h-[56px] flex-1 flex-col items-center justify-center gap-1 rounded-xl text-xs font-medium transition {{ $ring }} {{ $current ? 'bg-green-800 text-white' : 'text-gray-600 hover:bg-green-50 hover:text-green-800' }}">
+            {!! $svg($item['icon'], 'h-6 w-6') !!}
             <span>{{ $item['label'] }}</span>
         </a>
     @endforeach
-    <form method="POST" action="{{ route('logout') }}" class="flex-1">
-        @csrf
-        <button type="submit" class="{{ $base }} {{ $inactive }} w-full">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $icons['logout'] !!}</svg>
-            <span>Quitter</span>
-        </button>
-    </form>
 </nav>
 </body>
 </html>

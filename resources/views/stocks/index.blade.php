@@ -1,4 +1,4 @@
-<x-app-shell title="Stocks">
+<x-app-shell title="Stocks" :breadcrumbs="[['Ressources', null], ['Stocks', null]]">
     @php
         $categories = ['semence' => 'Semence', 'engrais' => 'Engrais', 'phytosanitaire' => 'Phytosanitaire', 'consommable' => 'Consommable'];
         $field = 'mt-1 block w-full min-h-[44px] rounded-xl border-gray-300 focus:border-green-700 focus:ring-green-700';
