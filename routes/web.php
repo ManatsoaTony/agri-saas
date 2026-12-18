@@ -3,6 +3,7 @@
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StockController;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +21,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/activites', [ActivityController::class, 'index'])->name('activities.index');
     Route::post('/activites', [ActivityController::class, 'store'])->name('activities.store');
+
+    Route::get('/finances', [FinanceController::class, 'index'])->name('finance.index');
+    Route::post('/depenses', [FinanceController::class, 'storeExpense'])->name('finance.expenses.store');
+    Route::post('/recettes', [FinanceController::class, 'storeIncome'])->name('finance.incomes.store');
 
     Route::get('/stocks', [StockController::class, 'index'])->name('stocks.index');
     Route::post('/stocks', [StockController::class, 'store'])->name('stocks.store');

@@ -26,7 +26,10 @@
             ['route' => 'campaigns.index', 'match' => 'campaigns.*', 'label' => 'Campagnes', 'icon' => 'sprout'],
             ['route' => 'activities.index', 'match' => 'activities.*', 'label' => 'Activités', 'icon' => 'sprout'],
         ]],
-        ['title' => 'Ressources', 'items' => [['route' => 'stocks.index', 'match' => 'stocks.*', 'label' => 'Stocks', 'icon' => 'package']]],
+        ['title' => 'Ressources', 'items' => [
+            ['route' => 'stocks.index', 'match' => 'stocks.*', 'label' => 'Stocks', 'icon' => 'package'],
+            ['route' => 'finance.index', 'match' => 'finance.*', 'label' => 'Finances', 'icon' => 'package'],
+        ]],
         ['title' => 'Compte', 'items' => [['route' => 'profile.edit', 'label' => 'Mon profil', 'icon' => 'user']]],
     ];
     $flat = collect($sections)->flatMap(fn ($s) => $s['items'])->all();
