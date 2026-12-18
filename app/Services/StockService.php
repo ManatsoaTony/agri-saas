@@ -9,9 +9,9 @@ use App\Models\Intrant;
 use App\Models\StockMovement;
 use App\Models\User;
 use DomainException;
-use InvalidArgumentException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use InvalidArgumentException;
 
 class StockService
 {
@@ -36,6 +36,39 @@ class StockService
      * Transaction + verrou de ligne : le stock ne peut jamais devenir négatif,
      * même si deux utilisateurs consomment en même temps.
      */
+    public function adjust(Intrant $intrant, float $quantity, string $type, User $user, ?string $note = null): StockMovement
+    {
+        $movement = DB::transaction(function () use ($intrant, $quantity, $type, $user, $note) {
+            $locked = Intrant::lockForUpdate()->findOrFail($intrant->id);
+
+            $signedQuantity = match ($type) {
+                'entree' => abs($quantity),
+                'sortie' => -abs($quantity),
+                'ajustement' => $quantity,
+            };
+
+            $newQuantity = (float) $locked->quantity + $signedQuantity;
+            if ($newQuantity < 0) {
+                Log::warning('Stock insuffisant lors d\'un ajustement', ['intrant' => $locked->name, 'demande' => abs($signedQuantity), 'dispo' => $locked->quantity]);
+                throw new InsufficientStockException("Stock insuffisant pour {$locked->name} : {$locked->quantity} {$locked->unit} disponible.");
+            }
+
+            $locked->quantity = $newQuantity;
+            $locked->save();
+
+            return $this->log($locked, null, $user, $type, $signedQuantity, $note);
+        });
+
+        DB::afterCommit(function () use ($intrant) {
+            $fresh = Intrant::withoutGlobalScopes()->find($intrant->id);
+            if ($fresh && $fresh->isCritical()) {
+                StockCritical::dispatch($fresh);
+            }
+        });
+
+        return $movement;
+    }
+
     public function consume(Intrant $intrant, float $qty, Campaign $campaign, User $user, string $type = 'consommation', ?string $note = null): StockMovement
     {
         if ($qty <= 0) {

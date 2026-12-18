@@ -96,7 +96,50 @@
             {{ $intrants->links() }}
         </section>
 
-        <section class="self-start rounded-2xl bg-white p-6 shadow-sm" aria-labelledby="conso-titre">
+        <div class="space-y-6 self-start">
+        <section class="rounded-2xl bg-white p-6 shadow-sm" aria-labelledby="creer-titre">
+            <h2 id="creer-titre" class="font-semibold">Créer un intrant</h2>
+            @can('create', App\Models\Intrant::class)
+                <form method="POST" action="{{ route('stocks.store') }}" class="mt-4 space-y-4">
+                    @csrf
+                    <div><label for="create_name" class="text-sm font-medium text-gray-700">Nom</label><input id="create_name" name="name" type="text" maxlength="120" required value="{{ old('name') }}" class="{{ $field }}"></div>
+                    <div><label for="create_category" class="text-sm font-medium text-gray-700">Catégorie</label><select id="create_category" name="category" required class="{{ $field }}">@foreach ($categories as $key => $label)<option value="{{ $key }}" @selected(old('category') === $key)>{{ $label }}</option>@endforeach</select></div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><label for="create_unit" class="text-sm font-medium text-gray-700">Unité</label><input id="create_unit" name="unit" type="text" maxlength="10" required value="{{ old('unit', 'kg') }}" class="{{ $field }}"></div>
+                        <div><label for="create_quantity" class="text-sm font-medium text-gray-700">Stock initial</label><input id="create_quantity" name="quantity" type="number" step="0.01" min="0" value="{{ old('quantity', 0) }}" class="{{ $field }}"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><label for="create_threshold" class="text-sm font-medium text-gray-700">Seuil critique</label><input id="create_threshold" name="min_threshold" type="number" step="0.01" min="0" required value="{{ old('min_threshold', 0) }}" class="{{ $field }}"></div>
+                        <div><label for="create_dar" class="text-sm font-medium text-gray-700">Délai récolte (j)</label><input id="create_dar" name="pre_harvest_days" type="number" min="0" max="365" value="{{ old('pre_harvest_days', 0) }}" class="{{ $field }}"></div>
+                    </div>
+                    <button type="submit" class="min-h-[44px] w-full rounded-xl bg-gray-900 px-4 text-sm font-semibold text-white">Ajouter l'intrant</button>
+                </form>
+            @else
+                <p class="mt-4 text-sm text-gray-500">Seul un responsable ou un administrateur peut créer un intrant.</p>
+            @endcan
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow-sm" aria-labelledby="ajust-titre">
+            <h2 id="ajust-titre" class="font-semibold">Entrée ou ajustement de stock</h2>
+            @can('create', App\Models\Intrant::class)
+                @if ($allIntrants->isEmpty())
+                    <p class="mt-4 text-sm text-gray-500">Créez d'abord un intrant.</p>
+                @else
+                    <form method="POST" action="{{ route('stocks.adjust') }}" class="mt-4 space-y-4">
+                        @csrf
+                        <div><label for="adjust_intrant" class="text-sm font-medium text-gray-700">Intrant</label><select id="adjust_intrant" name="intrant_id" required class="{{ $field }}">@foreach ($allIntrants as $i)<option value="{{ $i->id }}">{{ $i->name }}</option>@endforeach</select></div>
+                        <div><label for="adjust_type" class="text-sm font-medium text-gray-700">Type</label><select id="adjust_type" name="type" required class="{{ $field }}"><option value="entree">Entrée</option><option value="sortie">Sortie</option><option value="ajustement">Ajustement signé</option></select></div>
+                        <div><label for="adjust_quantity" class="text-sm font-medium text-gray-700">Quantité</label><input id="adjust_quantity" name="quantity" type="number" step="0.01" required value="{{ old('quantity') }}" class="{{ $field }}"></div>
+                        <div><label for="adjust_note" class="text-sm font-medium text-gray-700">Note</label><input id="adjust_note" name="note" type="text" maxlength="255" class="{{ $field }}"></div>
+                        <button type="submit" class="min-h-[44px] w-full rounded-xl bg-gray-900 px-4 text-sm font-semibold text-white">Appliquer le mouvement</button>
+                    </form>
+                @endif
+            @else
+                <p class="mt-4 text-sm text-gray-500">Seul un responsable ou un administrateur peut ajuster les stocks.</p>
+            @endcan
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow-sm" aria-labelledby="conso-titre">
             <h2 id="conso-titre" class="font-semibold">Enregistrer une consommation</h2>
 
             @if ($campaigns->isEmpty() || $allIntrants->isEmpty())
@@ -137,5 +180,6 @@
                 </form>
             @endif
         </section>
+        </div>
     </div>
 </x-app-shell>

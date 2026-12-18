@@ -18,6 +18,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/campagnes/{campaign}/recoltes', [CampaignController::class, 'storeHarvest'])->name('campaigns.harvests.store');
 
     Route::get('/stocks', [StockController::class, 'index'])->name('stocks.index');
+    Route::post('/stocks', [StockController::class, 'store'])->name('stocks.store');
+    Route::post('/stocks/ajustement', [StockController::class, 'adjust'])->name('stocks.adjust');
     Route::post('/stocks/consommation', [StockController::class, 'consume'])->name('stocks.consume');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -25,4 +27,4 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

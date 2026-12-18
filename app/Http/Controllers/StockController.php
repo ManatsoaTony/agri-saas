@@ -3,11 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Exceptions\InsufficientStockException;
+use App\Http\Requests\AdjustStockRequest;
 use App\Http\Requests\ConsumeStockRequest;
+use App\Http\Requests\StoreIntrantRequest;
 use App\Models\Campaign;
 use App\Models\Intrant;
 use App\Services\StockService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
 class StockController extends Controller
@@ -20,7 +23,7 @@ class StockController extends Controller
         $query = Intrant::query();
 
         if ($search = $request->query('search')) {
-            $query->where('name', 'like', '%' . $search . '%');
+            $query->where('name', 'like', '%'.$search.'%');
         }
         if ($category = $request->query('category')) {
             $query->where('category', $category);
@@ -46,6 +49,42 @@ class StockController extends Controller
         ]);
     }
 
+    public function store(StoreIntrantRequest $request, StockService $stock)
+    {
+        $data = $request->validated();
+        $initialQuantity = (float) ($data['quantity'] ?? 0);
+        unset($data['quantity']);
+
+        DB::transaction(function () use ($data, $initialQuantity, $request, $stock) {
+            $intrant = Intrant::create($data + ['quantity' => 0]);
+
+            if ($initialQuantity > 0) {
+                $stock->addStock($intrant, $initialQuantity, $request->user(), 'initial', 'Stock initial');
+            }
+        });
+
+        return redirect()->route('stocks.index')
+            ->with('status', 'Intrant créé avec son stock initial.');
+    }
+
+    public function adjust(AdjustStockRequest $request, StockService $stock)
+    {
+        $intrant = Intrant::findOrFail($request->validated('intrant_id'));
+        $quantity = (float) $request->validated('quantity');
+        $type = $request->validated('type');
+
+        try {
+            $movement = $stock->adjust($intrant, $quantity, $type, $request->user(), $request->validated('note'));
+        } catch (InsufficientStockException $e) {
+            return back()->withInput()->withErrors(['quantity' => $e->getMessage()]);
+        }
+
+        $labels = ['entree' => 'Entrée enregistrée', 'sortie' => 'Sortie enregistrée', 'ajustement' => 'Ajustement enregistré'];
+
+        return redirect()->route('stocks.index')
+            ->with('status', $labels[$type]." : {$intrant->name}. Stock actuel : ".(float) $movement->balance_after." {$intrant->unit}.");
+    }
+
     public function consume(ConsumeStockRequest $request, StockService $stock)
     {
         // Intrant et campagne sont filtrés par exploitation (404 si autre exploitation)
@@ -60,6 +99,6 @@ class StockController extends Controller
         }
 
         return redirect()->route('stocks.index')
-            ->with('status', "Consommation enregistrée : {$quantity} {$intrant->unit} de {$intrant->name}. Stock restant : " . (float) $movement->balance_after . " {$intrant->unit}.");
+            ->with('status', "Consommation enregistrée : {$quantity} {$intrant->unit} de {$intrant->name}. Stock restant : ".(float) $movement->balance_after." {$intrant->unit}.");
     }
 }
