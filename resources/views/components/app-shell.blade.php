@@ -30,6 +30,7 @@
             ['route' => 'stocks.index', 'match' => 'stocks.*', 'label' => 'Stocks', 'icon' => 'package'],
             ['route' => 'finance.index', 'match' => 'finance.*', 'label' => 'Finances', 'icon' => 'package'],
         ]],
+        ['title' => 'Administration', 'items' => $user?->isAdmin() ? [['route' => 'admin.index', 'match' => 'admin.*', 'label' => 'Exploitation', 'icon' => 'user']] : []],
         ['title' => 'Compte', 'items' => [['route' => 'profile.edit', 'label' => 'Mon profil', 'icon' => 'user']]],
     ];
     $flat = collect($sections)->flatMap(fn ($s) => $s['items'])->all();
