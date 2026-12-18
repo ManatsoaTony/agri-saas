@@ -22,7 +22,10 @@
     // Uniquement des pages qui existent déjà (pas de lien mort)
     $sections = [
         ['title' => 'Pilotage', 'items' => [['route' => 'dashboard', 'label' => 'Tableau de bord', 'shortLabel' => 'Accueil', 'icon' => 'dashboard']]],
-        ['title' => 'Production', 'items' => [['route' => 'campaigns.index', 'match' => 'campaigns.*', 'label' => 'Campagnes', 'icon' => 'sprout']]],
+        ['title' => 'Production', 'items' => [
+            ['route' => 'campaigns.index', 'match' => 'campaigns.*', 'label' => 'Campagnes', 'icon' => 'sprout'],
+            ['route' => 'activities.index', 'match' => 'activities.*', 'label' => 'Activités', 'icon' => 'sprout'],
+        ]],
         ['title' => 'Ressources', 'items' => [['route' => 'stocks.index', 'match' => 'stocks.*', 'label' => 'Stocks', 'icon' => 'package']]],
         ['title' => 'Compte', 'items' => [['route' => 'profile.edit', 'label' => 'Mon profil', 'icon' => 'user']]],
     ];

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
@@ -16,6 +17,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/campagnes/{campaign}', [CampaignController::class, 'show'])->name('campaigns.show');
     Route::post('/campagnes/{campaign}/traitements', [CampaignController::class, 'storeTreatment'])->name('campaigns.treatments.store');
     Route::post('/campagnes/{campaign}/recoltes', [CampaignController::class, 'storeHarvest'])->name('campaigns.harvests.store');
+
+    Route::get('/activites', [ActivityController::class, 'index'])->name('activities.index');
+    Route::post('/activites', [ActivityController::class, 'store'])->name('activities.store');
 
     Route::get('/stocks', [StockController::class, 'index'])->name('stocks.index');
     Route::post('/stocks', [StockController::class, 'store'])->name('stocks.store');
