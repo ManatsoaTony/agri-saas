@@ -2,7 +2,7 @@
     'size' => 'md',
 ])
 @php
-    $logoSize = $size === 'sm' ? 'h-9' : 'h-20';
+    $logoSize = $size === 'sm' ? 'h-11' : 'h-24';
 @endphp
 
 <span {{ $attributes->merge(['class' => 'inline-flex min-w-0 items-center']) }}>
